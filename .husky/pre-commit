@@ -1,0 +1,3 @@
+. "$HOME/.nvm/nvm.sh"
+nvm use --silent
+pnpm exec lint-staged
