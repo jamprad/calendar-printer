@@ -1,5 +1,6 @@
 import { defineConfig } from "vitest/config"
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin"
+import { playwright } from "@vitest/browser-playwright"
 import tailwindcss from "@tailwindcss/vite"
 import react from "@vitejs/plugin-react"
 import path from "node:path"
@@ -33,8 +34,8 @@ export default defineConfig({
           browser: {
             enabled: true,
             headless: true,
-            provider: "playwright" as const,
-            instances: [{ browser: "chromium" as const }],
+            provider: playwright(),
+            instances: [{ browser: "chromium" }],
           },
           setupFiles: ["./.storybook/vitest.setup.ts"],
         },
